@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW E36 — дрифт-корч</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>">
+<meta name="description" content="Карточка BMW E36 316i 1994 с мотором M54B30: что сделано, что в работе и сколько потрачено.">
+<meta property="og:title" content="BMW E36 — дрифт-корч">
+<meta property="og:description" content="316i 1994 · M54B30 · дрифт. Журнал работ и расходов.">
+<meta property="og:image" content="фото/машина/02-бок-крупно.jpg">
+<style>
+  :root{
+    --bg:#0e0f11; --panel:#16181c; --panel2:#1d2026; --line:#2a2e36;
+    --text:#e8e9ec; --muted:#9aa0ab; --accent:#ff7a1a; --ok:#3fb950; --warn:#e3b341; --bad:#f85149;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+  header.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
+  header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,.1) 30%,rgba(14,15,17,.95))}
+  header.hero .wrap{position:relative;z-index:1;padding-bottom:36px;width:100%}
+  .kicker{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:8px 0 10px;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{background:rgba(22,24,28,.8);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--text)}
+
+  nav.top{position:sticky;top:0;z-index:5;background:rgba(14,15,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+  nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px}
+  nav.top a:hover{color:var(--text)}
+
+  section{padding:44px 0 8px}
+  h2{font-size:26px;margin:0 0 18px;letter-spacing:-.01em}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+
+  .md table{border-collapse:collapse;width:100%}
+  .md td,.md th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  .md tr:last-child td{border-bottom:0}
+  .md thead th:empty{display:none}
+  #card .md td:first-child{color:var(--muted);width:34%;white-space:nowrap}
+  .md ul{padding-left:22px}
+  .md li{margin:6px 0}
+  .md h2{font-size:22px;margin:26px 0 10px}
+  .md h3{font-size:18px;margin:20px 0 8px;color:var(--text)}
+  .md p{margin:10px 0}
+  .md code{background:var(--panel2);padding:1px 6px;border-radius:6px}
+  .md li:has(> input[type=checkbox]){list-style:none;margin-left:-22px}
+  .md input[type=checkbox]{accent-color:var(--accent);margin-right:8px;transform:translateY(1px)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+  .stat .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
+  .stat .l{color:var(--muted);font-size:14px}
+  table.log{width:100%;border-collapse:collapse;font-size:15px}
+  table.log th{color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  table.log td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+  table.log td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;background:var(--panel2);border:1px solid var(--line)}
+  .tag.поломка{color:var(--bad);border-color:rgba(248,81,73,.4)}
+  .muted{color:var(--muted)}
+
+  details.task{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
+  details.task summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  details.task summary::-webkit-details-marker{display:none}
+  details.task summary .prog{font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
+  details.task summary::after{content:"＋";color:var(--accent);font-size:20px}
+  details.task[open] summary::after{content:"－"}
+  details.task .md{padding:0 22px 20px;border-top:1px solid var(--line)}
+  .bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:0 22px 16px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .gallery figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
+  h3.gal{font-size:18px;margin:22px 0 12px;color:var(--muted);font-weight:600}
+
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out;padding:20px}
+  .lb.on{display:flex}
+  .lb img{max-width:100%;max-height:100%;border-radius:8px}
+
+  footer{color:var(--muted);font-size:14px;padding:40px 0 50px;border-top:1px solid var(--line);margin-top:40px}
+  .err{color:var(--bad)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="фото/машина/02-бок-крупно.jpg" alt="BMW E36 на заснеженной парковке">
+  <div class="wrap">
+    <span class="kicker">Карточка машины</span>
+    <h1>BMW E36 — дрифт-корч</h1>
+    <div class="chips">
+      <span class="chip">316i · 1994</span>
+      <span class="chip">M54B30 · 3,0 л</span>
+      <span class="chip">Бак 27 л в багажнике</span>
+      <span class="chip">Дрифт</span>
+    </div>
+  </div>
+</header>
+
+<nav class="top"><div class="wrap">
+  <a href="#card">Карточка</a>
+  <a href="#status">Состояние</a>
+  <a href="#money">Работы и расходы</a>
+  <a href="#tasks">Задачи</a>
+  <a href="#photos">Фото</a>
+</div></nav>
+
+<main class="wrap">
+  <section id="card"><h2>Карточка</h2><div class="panel md" data-readme="Карточка">Загрузка…</div></section>
+  <section id="status"><h2>Состояние сейчас</h2><div class="panel md" data-readme="Состояние сейчас">Загрузка…</div></section>
+
+  <section id="money">
+    <h2>Что сделано и сколько потрачено</h2>
+    <div class="stats" id="stats"></div>
+    <div class="panel" style="overflow-x:auto"><table class="log" id="log"><thead><tr><th>Дата</th><th>Категория</th><th>Что сделано или куплено</th><th style="text-align:right">Сумма</th><th>Комментарий</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="tasks">
+    <h2>Задачи</h2>
+    <details class="task" data-task="задачи/01-замена-бензонасоса.md" open><summary><span>Замена бензонасоса</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
+    <details class="task" data-task="задачи/02-датчик-уровня-топлива.md"><summary><span>Датчик уровня топлива</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
+  </section>
+
+  <section id="photos"><h2>Фото</h2><div id="gal"></div></section>
+</main>
+
+<footer><div class="wrap">Страница собирается из файлов репозитория: README.md, задачи/*.md и журнал-работ.csv. Чтобы обновить сайт, достаточно поменять эти файлы.</div></footer>
+
+<div class="lb" id="lb"><img alt=""></div>
+
+<script type="module">
+import { marked } from "https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js";
+marked.setOptions({ gfm: true });
+
+const get = async (p) => {
+  const r = await fetch(encodeURI(p), { cache: "no-cache" });
+  if (!r.ok) throw new Error(p + ": " + r.status);
+  return r.text();
+};
+
+// README → разделы по заголовкам «## …»
+function sections(md) {
+  const out = {}; let cur = null;
+  for (const line of md.split("\n")) {
+    const m = line.match(/^## (.+)$/);
+    if (m) { cur = m[1].trim(); out[cur] = []; continue; }
+    if (cur) out[cur].push(line);
+  }
+  for (const k in out) out[k] = out[k].join("\n");
+  return out;
+}
+
+// ссылки на задачи ведут к разделу на странице, внешние — в новой вкладке
+function fixLinks(root) {
+  root.querySelectorAll("a[href]").forEach(a => {
+    const h = decodeURI(a.getAttribute("href"));
+    if (/\.md$/.test(h)) { a.href = "#tasks"; }
+    else if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; }
+  });
+}
+
+const lb = document.getElementById("lb");
+lb.onclick = () => lb.classList.remove("on");
+const zoom = (src) => { lb.querySelector("img").src = src; lb.classList.add("on"); };
+
+try {
+  const readme = sections(await get("README.md"));
+  document.querySelectorAll("[data-readme]").forEach(el => {
+    el.innerHTML = marked.parse(readme[el.dataset.readme] || "");
+    fixLinks(el);
+  });
+
+  // галерея из раздела «Фото»: картинки + подписи из строки под ними
+  const tmp = document.createElement("div");
+  tmp.innerHTML = marked.parse(readme["Фото"] || "");
+  const gal = document.getElementById("gal");
+  let group = null;
+  for (const node of tmp.children) {
+    if (node.tagName === "H3") {
+      gal.insertAdjacentHTML("beforeend", `<h3 class="gal">${node.textContent}</h3>`);
+      group = document.createElement("div"); group.className = "gallery"; gal.appendChild(group);
+    } else if (node.tagName === "TABLE" && group) {
+      const rows = [...node.querySelectorAll("tr")];
+      rows.forEach((tr, i) => {
+        const imgs = [...tr.querySelectorAll("img")];
+        if (!imgs.length) return;
+        const caps = rows[i + 1] && !rows[i + 1].querySelector("img") ? [...rows[i + 1].children].map(td => td.textContent.trim()) : [];
+        imgs.forEach((img, j) => {
+          const src = img.getAttribute("src");
+          const cap = caps[j] || img.alt || "";
+          const f = document.createElement("figure");
+          f.innerHTML = `<img loading="lazy" src="${src}" alt="${cap}">` + (cap ? `<figcaption>${cap}</figcaption>` : "");
+          f.onclick = () => zoom(src);
+          group.appendChild(f);
+        });
+      });
+    }
+  }
+} catch (e) {
+  document.querySelectorAll("[data-readme]").forEach(el => el.innerHTML = `<span class="err">Не загрузилось: ${e.message}</span>`);
+}
+
+// задачи + прогресс по галочкам
+for (const d of document.querySelectorAll("details.task")) {
+  const box = d.querySelector(".md");
+  try {
+    const md = (await get(d.dataset.task)).replace(/^# .+\n/, "");
+    box.innerHTML = marked.parse(md);
+    fixLinks(box);
+    const all = (md.match(/^\s*- \[[ xX]\]/gm) || []).length;
+    const done = (md.match(/^\s*- \[[xX]\]/gm) || []).length;
+    d.querySelector(".prog").textContent = all ? `${done} из ${all}` : "";
+    d.querySelector(".bar i").style.width = all ? (100 * done / all) + "%" : "0";
+  } catch (e) { box.innerHTML = `<span class="err">Не загрузилось: ${e.message}</span>`; }
+}
+
+// журнал работ из CSV
+function parseCSV(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+try {
+  const [head, ...rows] = parseCSV(await get("журнал-работ.csv"));
+  const idx = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  const tb = document.querySelector("#log tbody");
+  const tot = {}; let works = 0;
+  const fmt = (n) => n.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+  rows.slice().reverse().forEach(r => {
+    const g = (k) => (r[idx[k]] || "").trim();
+    const sum = parseFloat(g("сумма").replace(",", ".").replace(/\s/g, "")) || 0;
+    const cur = g("валюта");
+    if (sum) tot[cur || "—"] = (tot[cur || "—"] || 0) + sum;
+    if (g("категория") !== "поломка") works++;
+    const tr = document.createElement("tr");
+    const cat = g("категория");
+    tr.innerHTML = `<td class="muted">${g("дата")}</td><td><span class="tag ${cat}">${cat}</span></td><td>${g("что сделано или куплено")}</td><td class="num">${sum ? fmt(sum) + " " + cur : "—"}</td><td class="muted">${g("комментарий")}</td>`;
+    tb.appendChild(tr);
+  });
+  const st = document.getElementById("stats");
+  const totals = Object.entries(tot);
+  st.innerHTML = (totals.length ? totals.map(([c, s]) => `<div class="stat"><div class="v">${fmt(s)} ${c === "—" ? "" : c}</div><div class="l">потрачено всего</div></div>`).join("")
+                   : `<div class="stat"><div class="v">0</div><div class="l">потрачено всего — пока ничего не записано</div></div>`)
+               + `<div class="stat"><div class="v">${rows.length}</div><div class="l">записей в журнале</div></div>`;
+} catch (e) { document.getElementById("stats").innerHTML = `<span class="err">Журнал не загрузился: ${e.message}</span>`; }
+</script>
+</body>
+</html>
