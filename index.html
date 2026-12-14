@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0f11">
 <title>BMW E36 — дрифт-корч</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏁</text></svg>">
 <meta name="description" content="Карточка BMW E36 316i 1994 с мотором M54B30: что сделано, что в работе и сколько потрачено.">
@@ -11,82 +12,139 @@
 <meta property="og:image" content="фото/машина/02-бок-крупно.jpg">
 <style>
   :root{
-    --bg:#0e0f11; --panel:#16181c; --panel2:#1d2026; --line:#2a2e36;
-    --text:#e8e9ec; --muted:#9aa0ab; --accent:#ff7a1a; --ok:#3fb950; --warn:#e3b341; --bad:#f85149;
-    --r:14px;
+    --bg:#0e0f11; --panel:#16181c; --panel2:#1e2127; --line:#2a2e36;
+    --text:#ecedf0; --muted:#9aa0ab; --accent:#ff7a1a; --accent2:#ffb27a; --bad:#f85149;
+    --r:16px; --tab:64px;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
   a{color:var(--accent)}
-  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-
-  header.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
-  header.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.05)}
-  header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,.1) 30%,rgba(14,15,17,.95))}
-  header.hero .wrap{position:relative;z-index:1;padding-bottom:36px;width:100%}
-  .kicker{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-  h1{font-size:clamp(34px,6vw,64px);line-height:1.02;margin:8px 0 10px;letter-spacing:-.02em}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{background:rgba(22,24,28,.8);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--text)}
-
-  nav.top{position:sticky;top:0;z-index:5;background:rgba(14,15,17,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav.top .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
-  nav.top a{color:var(--muted);text-decoration:none;white-space:nowrap;font-weight:600;font-size:15px}
-  nav.top a:hover{color:var(--text)}
-
-  section{padding:44px 0 8px}
-  h2{font-size:26px;margin:0 0 18px;letter-spacing:-.01em}
-  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
-
-  .md table{border-collapse:collapse;width:100%}
-  .md td,.md th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
-  .md tr:last-child td{border-bottom:0}
-  .md thead th:empty{display:none}
-  #card .md td:first-child{color:var(--muted);width:34%;white-space:nowrap}
-  .md ul{padding-left:22px}
-  .md li{margin:6px 0}
-  .md h2{font-size:22px;margin:26px 0 10px}
-  .md h3{font-size:18px;margin:20px 0 8px;color:var(--text)}
-  .md p{margin:10px 0}
-  .md code{background:var(--panel2);padding:1px 6px;border-radius:6px}
-  .md li:has(> input[type=checkbox]){list-style:none;margin-left:-22px}
-  .md input[type=checkbox]{accent-color:var(--accent);margin-right:8px;transform:translateY(1px)}
-
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
-  .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
-  .stat .v{font-size:28px;font-weight:800;letter-spacing:-.02em}
-  .stat .l{color:var(--muted);font-size:14px}
-  table.log{width:100%;border-collapse:collapse;font-size:15px}
-  table.log th{color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-  table.log td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-  table.log td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .tag{display:inline-block;border-radius:6px;padding:1px 8px;font-size:13px;background:var(--panel2);border:1px solid var(--line)}
-  .tag.поломка{color:var(--bad);border-color:rgba(248,81,73,.4)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
   .muted{color:var(--muted)}
 
-  details.task{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px}
-  details.task summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:700;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  details.task summary::-webkit-details-marker{display:none}
-  details.task summary .prog{font-weight:600;font-size:14px;color:var(--muted);white-space:nowrap}
-  details.task summary::after{content:"＋";color:var(--accent);font-size:20px}
-  details.task[open] summary::after{content:"－"}
-  details.task .md{padding:0 22px 20px;border-top:1px solid var(--line)}
-  .bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:0 22px 16px}
-  .bar i{display:block;height:100%;background:var(--accent)}
+  /* шапка */
+  header.hero{position:relative;height:min(62vh,560px);min-height:340px;display:flex;align-items:flex-end;overflow:hidden}
+  header.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
+  header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,15,17,.05) 25%,rgba(14,15,17,.97))}
+  header.hero .wrap{position:relative;z-index:1;padding-bottom:22px;width:100%}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}
+  h1{font-size:clamp(32px,8vw,64px);line-height:1.02;margin:6px 0 12px;letter-spacing:-.02em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{background:rgba(22,24,28,.85);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
 
-  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  /* навигация: сверху на компьютере, панелью снизу на телефоне */
+  nav.tabs{position:sticky;top:0;z-index:10;background:rgba(14,15,17,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.tabs .wrap{display:flex;gap:6px}
+  nav.tabs a{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-weight:650;font-size:15px;padding:14px 10px;border-bottom:2px solid transparent}
+  nav.tabs a.on{color:var(--text);border-bottom-color:var(--accent)}
+  nav.tabs .ic{font-size:17px}
+
+  section{padding:30px 0 6px}
+  h2{font-size:24px;margin:0 0 14px;letter-spacing:-.01em}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+
+  /* markdown */
+  .md{overflow-wrap:anywhere}
+  .md table{border-collapse:collapse;width:100%}
+  .md td,.md th{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+  .md tr:last-child td{border-bottom:0}
+  .md thead{display:none}
+  #card .md td:first-child{color:var(--muted);width:36%}
+  .md ul{padding-left:20px;margin:8px 0}
+  .md li{margin:7px 0}
+  .md h2{font-size:20px;margin:24px 0 8px}
+  .md h3{font-size:17px;margin:18px 0 6px}
+  .md p{margin:10px 0}
+  .md code{background:var(--panel2);padding:1px 6px;border-radius:6px}
+  .md li:has(> input[type=checkbox]){list-style:none;margin-left:-20px;padding:4px 0}
+  .md input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;margin:0 10px 0 0;vertical-align:-3px}
+  .md a.plan{display:inline-block;margin-top:4px;font-weight:650;text-decoration:none}
+
+  /* расходы */
+  .total{background:linear-gradient(135deg,#2a1608,#16181c 60%);border:1px solid #4a2a12;border-radius:var(--r);padding:18px}
+  .total .l{color:var(--accent2);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .total .v{font-size:clamp(34px,9vw,48px);font-weight:850;letter-spacing:-.03em;line-height:1.1;margin:4px 0 12px;font-variant-numeric:tabular-nums}
+  .split{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--panel2)}
+  .split i{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--muted)}
+  .legend b{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:0}
+
+  .cats{display:grid;gap:8px;margin:14px 0 18px}
+  .cat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+  .cat.on{border-color:var(--accent);background:#21160e}
+  .cat .n{font-weight:650}
+  .cat .s{font-variant-numeric:tabular-nums;font-weight:700}
+  .cat .b{grid-column:1/-1;height:6px;border-radius:3px;background:var(--panel2);overflow:hidden}
+  .cat .b i{display:block;height:100%;background:var(--accent)}
+  .filter-note{font-size:14px;color:var(--muted);margin:-6px 0 12px;display:none}
+  .filter-note button{background:none;border:0;color:var(--accent);font:inherit;padding:0;cursor:pointer;text-decoration:underline}
+
+  .day{margin:18px 0 8px;font-size:13px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
+  .items{display:grid;gap:8px}
+  .item{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+  .item .t{font-weight:600}
+  .item .s{font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .item .m{grid-column:1/-1;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tag{border-radius:6px;padding:0 7px;font-size:12px;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+  .tag.поломка{color:var(--bad);border-color:rgba(248,81,73,.45)}
+  .tag.work{color:var(--accent2)}
+
+  /* задачи */
+  details.task{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+  details.task summary{cursor:pointer;list-style:none;padding:16px 18px 10px;font-weight:750;font-size:17px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+  details.task summary::-webkit-details-marker{display:none}
+  details.task summary .tg{color:var(--accent);font-size:22px;line-height:1}
+  details.task[open] summary .tg{transform:rotate(45deg)}
+  details.task summary .prog{grid-column:1/-1;font-weight:500;font-size:13px;color:var(--muted)}
+  .bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:0 18px 14px}
+  .bar i{display:block;height:100%;background:var(--accent)}
+  details.task .md{padding:4px 18px 18px;border-top:1px solid var(--line)}
+
+  /* фото */
+  .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
   .gallery figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
   .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-  .gallery figcaption{padding:8px 12px;font-size:14px;color:var(--muted)}
-  h3.gal{font-size:18px;margin:22px 0 12px;color:var(--muted);font-weight:600}
+  .gallery figcaption{padding:8px 10px;font-size:13px;color:var(--muted);line-height:1.35}
+  h3.gal{font-size:16px;margin:18px 0 10px;color:var(--muted);font-weight:650}
 
-  .lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out;padding:20px}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;padding:16px;touch-action:pan-y}
   .lb.on{display:flex}
-  .lb img{max-width:100%;max-height:100%;border-radius:8px}
+  .lb img{max-width:100%;max-height:80vh;border-radius:8px;user-select:none}
+  .lb .cap{color:var(--muted);font-size:14px;margin-top:10px;text-align:center;max-width:640px}
+  .lb button{position:absolute;background:rgba(30,33,39,.85);border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:20px;cursor:pointer}
+  .lb .x{top:max(14px,env(safe-area-inset-top));right:14px}
+  .lb .p{left:10px;top:50%}
+  .lb .nx{right:10px;top:50%}
 
-  footer{color:var(--muted);font-size:14px;padding:40px 0 50px;border-top:1px solid var(--line);margin-top:40px}
+  footer{color:var(--muted);font-size:13px;padding:30px 0 40px;border-top:1px solid var(--line);margin-top:34px}
   .err{color:var(--bad)}
+
+  @media (min-width:760px){
+    .wrap{padding:0 24px}
+    section{padding:44px 0 8px}
+    h2{font-size:26px}
+    .cats{grid-template-columns:repeat(3,1fr)}
+    .md thead{display:table-header-group}
+    .md thead th:empty{display:none}
+  }
+  @media (max-width:759px){
+    body{padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
+    html{scroll-padding-top:12px}
+    nav.tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+    nav.tabs .wrap{padding:0;gap:0}
+    nav.tabs a{flex:1 1 0;flex-direction:column;gap:2px;font-size:11px;padding:8px 2px 9px;border-bottom:0;border-top:2px solid transparent;min-height:var(--tab);justify-content:center}
+    nav.tabs a.on{border-top-color:var(--accent);color:var(--accent)}
+    nav.tabs .ic{font-size:20px}
+    .gallery{grid-template-columns:1fr 1fr;gap:8px}
+    /* карточка: подпись над значением */
+    #card .md tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+    #card .md tr:last-child{border-bottom:0}
+    #card .md td{display:block;border:0;padding:0;width:auto!important}
+    #card .md td:first-child{font-size:13px;margin-bottom:2px}
+    .lb .p,.lb .nx{display:none}
+  }
 </style>
 </head>
 <body>
@@ -94,59 +152,69 @@
 <header class="hero">
   <img src="фото/машина/02-бок-крупно.jpg" alt="BMW E36 на заснеженной парковке">
   <div class="wrap">
-    <span class="kicker">Карточка машины</span>
+    <div class="kicker">Карточка машины</div>
     <h1>BMW E36 — дрифт-корч</h1>
     <div class="chips">
       <span class="chip">316i · 1994</span>
       <span class="chip">M54B30 · 3,0 л</span>
-      <span class="chip">Бак 27 л в багажнике</span>
-      <span class="chip">Дрифт</span>
+      <span class="chip">~350 000 км</span>
+      <span class="chip">Бак 27 л</span>
     </div>
   </div>
 </header>
 
-<nav class="top"><div class="wrap">
-  <a href="#card">Карточка</a>
-  <a href="#status">Состояние</a>
-  <a href="#money">Работы и расходы</a>
-  <a href="#tasks">Задачи</a>
-  <a href="#photos">Фото</a>
+<nav class="tabs"><div class="wrap">
+  <a href="#card"><span class="ic">🚗</span><span>Машина</span></a>
+  <a href="#status"><span class="ic">⚠️</span><span>Состояние</span></a>
+  <a href="#money"><span class="ic">💸</span><span>Расходы</span></a>
+  <a href="#tasks"><span class="ic">🔧</span><span>Задачи</span></a>
+  <a href="#photos"><span class="ic">📷</span><span>Фото</span></a>
 </div></nav>
 
 <main class="wrap">
-  <section id="card"><h2>Карточка</h2><div class="panel md" data-readme="Карточка">Загрузка…</div></section>
+  <section id="card"><h2>Машина</h2><div class="panel md" data-readme="Карточка">Загрузка…</div></section>
   <section id="status"><h2>Состояние сейчас</h2><div class="panel md" data-readme="Состояние сейчас">Загрузка…</div></section>
 
   <section id="money">
-    <h2>Что сделано и сколько потрачено</h2>
-    <div class="stats" id="stats"></div>
-    <div class="panel" style="overflow-x:auto"><table class="log" id="log"><thead><tr><th>Дата</th><th>Категория</th><th>Что сделано или куплено</th><th style="text-align:right">Сумма</th><th>Комментарий</th></tr></thead><tbody></tbody></table></div>
+    <h2>Работы и расходы</h2>
+    <div class="total" id="total"><div class="l">Потрачено всего</div><div class="v">…</div></div>
+    <div class="cats" id="cats"></div>
+    <div class="filter-note" id="fnote"></div>
+    <div id="log"></div>
   </section>
 
   <section id="tasks">
     <h2>Задачи</h2>
-    <details class="task" data-task="задачи/01-замена-бензонасоса.md" open><summary><span>Замена бензонасоса</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
-    <details class="task" data-task="задачи/02-датчик-уровня-топлива.md"><summary><span>Датчик уровня топлива</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
+    <details class="task" data-task="задачи/01-замена-бензонасоса.md" open><summary><span>Замена бензонасоса</span><span class="tg">＋</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
+    <details class="task" data-task="задачи/02-датчик-уровня-топлива.md"><summary><span>Датчик уровня топлива</span><span class="tg">＋</span><span class="prog"></span></summary><div class="bar"><i style="width:0"></i></div><div class="md">Загрузка…</div></details>
   </section>
 
   <section id="photos"><h2>Фото</h2><div id="gal"></div></section>
 </main>
 
-<footer><div class="wrap">Страница собирается из файлов репозитория: README.md, задачи/*.md и журнал-работ.csv. Чтобы обновить сайт, достаточно поменять эти файлы.</div></footer>
+<footer><div class="wrap">Страница собирается из файлов репозитория: README.md, задачи/*.md и журнал-работ.csv.</div></footer>
 
-<div class="lb" id="lb"><img alt=""></div>
+<div class="lb" id="lb">
+  <button class="x" aria-label="Закрыть">✕</button>
+  <button class="p" aria-label="Назад">‹</button>
+  <img alt="">
+  <div class="cap"></div>
+  <button class="nx" aria-label="Вперёд">›</button>
+</div>
 
 <script type="module">
 import { marked } from "https://cdn.jsdelivr.net/npm/marked@15/lib/marked.esm.js";
 marked.setOptions({ gfm: true });
 
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const get = async (p) => {
   const r = await fetch(encodeURI(p), { cache: "no-cache" });
   if (!r.ok) throw new Error(p + ": " + r.status);
   return r.text();
 };
+const money = (n) => n.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-// README → разделы по заголовкам «## …»
 function sections(md) {
   const out = {}; let cur = null;
   for (const line of md.split("\n")) {
@@ -157,72 +225,73 @@ function sections(md) {
   for (const k in out) out[k] = out[k].join("\n");
   return out;
 }
-
-// ссылки на задачи ведут к разделу на странице, внешние — в новой вкладке
 function fixLinks(root) {
   root.querySelectorAll("a[href]").forEach(a => {
     const h = decodeURI(a.getAttribute("href"));
-    if (/\.md$/.test(h)) { a.href = "#tasks"; }
-    else if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; }
+    if (/\.md$/.test(h)) {
+      a.href = "#tasks"; a.classList.add("plan");
+      if (/\.md$/.test(a.textContent)) a.textContent = "открыть план →";
+      a.onclick = () => { const d = document.querySelector(`details[data-task$="${h.split("/").pop()}"]`); if (d) d.open = true; };
+    } else if (/^https?:/.test(h)) { a.target = "_blank"; a.rel = "noopener"; }
   });
 }
 
-const lb = document.getElementById("lb");
-lb.onclick = () => lb.classList.remove("on");
-const zoom = (src) => { lb.querySelector("img").src = src; lb.classList.add("on"); };
+/* ---- фото с листанием ---- */
+const lb = $("#lb"); let shots = [], cur = 0;
+const show = (i) => { cur = (i + shots.length) % shots.length; $("img", lb).src = shots[cur].src; $(".cap", lb).textContent = shots[cur].cap; lb.classList.add("on"); };
+const close = () => lb.classList.remove("on");
+$(".x", lb).onclick = close; $(".p", lb).onclick = (e) => { e.stopPropagation(); show(cur - 1); }; $(".nx", lb).onclick = (e) => { e.stopPropagation(); show(cur + 1); };
+lb.addEventListener("click", (e) => { if (e.target === lb) close(); });
+$("img", lb).addEventListener("click", (e) => { e.stopPropagation(); const x = e.offsetX / e.target.clientWidth; show(cur + (x < .35 ? -1 : 1)); });
+document.addEventListener("keydown", (e) => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+let tx = null;
+lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", (e) => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
 
 try {
   const readme = sections(await get("README.md"));
-  document.querySelectorAll("[data-readme]").forEach(el => {
-    el.innerHTML = marked.parse(readme[el.dataset.readme] || "");
-    fixLinks(el);
-  });
+  document.querySelectorAll("[data-readme]").forEach(el => { el.innerHTML = marked.parse(readme[el.dataset.readme] || ""); fixLinks(el); });
 
-  // галерея из раздела «Фото»: картинки + подписи из строки под ними
   const tmp = document.createElement("div");
   tmp.innerHTML = marked.parse(readme["Фото"] || "");
-  const gal = document.getElementById("gal");
-  let group = null;
+  const gal = $("#gal"); let group = null;
   for (const node of tmp.children) {
     if (node.tagName === "H3") {
-      gal.insertAdjacentHTML("beforeend", `<h3 class="gal">${node.textContent}</h3>`);
+      gal.insertAdjacentHTML("beforeend", `<h3 class="gal">${esc(node.textContent)}</h3>`);
       group = document.createElement("div"); group.className = "gallery"; gal.appendChild(group);
     } else if (node.tagName === "TABLE" && group) {
       const rows = [...node.querySelectorAll("tr")];
       rows.forEach((tr, i) => {
-        const imgs = [...tr.querySelectorAll("img")];
-        if (!imgs.length) return;
+        const imgs = [...tr.querySelectorAll("img")]; if (!imgs.length) return;
         const caps = rows[i + 1] && !rows[i + 1].querySelector("img") ? [...rows[i + 1].children].map(td => td.textContent.trim()) : [];
         imgs.forEach((img, j) => {
-          const src = img.getAttribute("src");
-          const cap = caps[j] || img.alt || "";
+          const src = img.getAttribute("src"), cap = caps[j] || img.alt || "";
+          const k = shots.push({ src, cap }) - 1;
           const f = document.createElement("figure");
-          f.innerHTML = `<img loading="lazy" src="${src}" alt="${cap}">` + (cap ? `<figcaption>${cap}</figcaption>` : "");
-          f.onclick = () => zoom(src);
+          f.innerHTML = `<img loading="lazy" src="${esc(src)}" alt="${esc(cap)}">` + (cap ? `<figcaption>${esc(cap)}</figcaption>` : "");
+          f.onclick = () => show(k);
           group.appendChild(f);
         });
       });
     }
   }
 } catch (e) {
-  document.querySelectorAll("[data-readme]").forEach(el => el.innerHTML = `<span class="err">Не загрузилось: ${e.message}</span>`);
+  document.querySelectorAll("[data-readme]").forEach(el => el.innerHTML = `<span class="err">Не загрузилось: ${esc(e.message)}</span>`);
 }
 
-// задачи + прогресс по галочкам
+/* ---- задачи ---- */
 for (const d of document.querySelectorAll("details.task")) {
-  const box = d.querySelector(".md");
+  const box = $(".md", d);
   try {
     const md = (await get(d.dataset.task)).replace(/^# .+\n/, "");
-    box.innerHTML = marked.parse(md);
-    fixLinks(box);
-    const all = (md.match(/^\s*- \[[ xX]\]/gm) || []).length;
-    const done = (md.match(/^\s*- \[[xX]\]/gm) || []).length;
-    d.querySelector(".prog").textContent = all ? `${done} из ${all}` : "";
-    d.querySelector(".bar i").style.width = all ? (100 * done / all) + "%" : "0";
-  } catch (e) { box.innerHTML = `<span class="err">Не загрузилось: ${e.message}</span>`; }
+    box.innerHTML = marked.parse(md); fixLinks(box);
+    const all = (md.match(/^\s*- \[[ xX]\]/gm) || []).length, done = (md.match(/^\s*- \[[xX]\]/gm) || []).length;
+    $(".prog", d).textContent = all ? `Сделано ${done} из ${all}` : "";
+    $(".bar i", d).style.width = all ? (100 * done / all) + "%" : "0";
+  } catch (e) { box.innerHTML = `<span class="err">Не загрузилось: ${esc(e.message)}</span>`; }
 }
 
-// журнал работ из CSV
+/* ---- журнал работ ---- */
 function parseCSV(text) {
   const rows = []; let row = [], f = "", q = false;
   for (let i = 0; i < text.length; i++) {
@@ -236,29 +305,70 @@ function parseCSV(text) {
   if (f || row.length) { row.push(f); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim()));
 }
+const MONTHS = ["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"];
+function dayLabel(d) {
+  let m;
+  if ((m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return `${+m[3]} ${MONTHS[+m[2] - 1].replace(/ь$|й$/, "я").replace(/т$/, "та")} ${m[1]}`.replace("мая", "мая");
+  if ((m = d.match(/^(\d{4})-(\d{2})$/))) return `${MONTHS[+m[2] - 1]} ${m[1]}`;
+  return "Дата не указана";
+}
+let entries = [], filter = null, currency = "BYN";
+const key = (d) => /^\d{4}-\d{2}$/.test(d) ? d + "-99" : d;   // месяц без числа — в конец месяца
+function renderLog() {
+  const list = filter ? entries.filter(e => e.cat === filter) : entries;
+  const groups = new Map();
+  [...list].sort((a, b) => (b.precise - a.precise) || key(b.date).localeCompare(key(a.date)) || (b.i - a.i)).forEach(e => {
+    const k = e.precise ? e.date : "—"; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(e);
+  });
+  let html = "";
+  for (const [k, items] of groups) {
+    const sum = items.reduce((s, e) => s + e.sum, 0);
+    html += `<div class="day"><span>${esc(k === "—" ? "Дата не указана" : dayLabel(k))}</span><span>${sum ? money(sum) + " " + currency : ""}</span></div><div class="items">`;
+    for (const e of items) {
+      const note = e.note.replace(/;?\s*дата не указана/, "").trim();
+      html += `<div class="item"><div class="t">${esc(e.what)}</div><div class="s">${e.sum ? money(e.sum) : "—"}</div>
+        <div class="m"><span class="tag ${esc(e.cat)}">${esc(e.cat)}</span>${e.type && e.type !== "—" ? `<span class="tag ${e.type === "работа" ? "work" : ""}">${esc(e.type)}</span>` : ""}${note ? `<span>${esc(note)}</span>` : ""}</div></div>`;
+    }
+    html += `</div>`;
+  }
+  $("#log").innerHTML = html;
+  const fn = $("#fnote");
+  if (filter) { fn.style.display = "block"; fn.innerHTML = `Показано: <b>${esc(filter)}</b> · <button>показать всё</button>`; $("button", fn).onclick = () => setFilter(null); }
+  else fn.style.display = "none";
+  document.querySelectorAll(".cat").forEach(b => b.classList.toggle("on", b.dataset.cat === filter));
+}
+function setFilter(c) { filter = filter === c ? null : c; renderLog(); }
+
 try {
   const [head, ...rows] = parseCSV(await get("журнал-работ.csv"));
-  const idx = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
-  const tb = document.querySelector("#log tbody");
-  const tot = {}; let works = 0;
-  const fmt = (n) => n.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
-  rows.slice().reverse().forEach(r => {
-    const g = (k) => (r[idx[k]] || "").trim();
-    const sum = parseFloat(g("сумма").replace(",", ".").replace(/\s/g, "")) || 0;
-    const cur = g("валюта");
-    if (sum) tot[cur || "—"] = (tot[cur || "—"] || 0) + sum;
-    if (g("категория") !== "поломка") works++;
-    const tr = document.createElement("tr");
-    const cat = g("категория");
-    tr.innerHTML = `<td class="muted">${g("дата")}</td><td><span class="tag ${cat}">${cat}</span></td><td>${g("что сделано или куплено")}</td><td class="num">${sum ? fmt(sum) + " " + cur : "—"}</td><td class="muted">${g("комментарий")}</td>`;
-    tb.appendChild(tr);
+  const ix = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  entries = rows.map((r, i) => {
+    const g = (k) => (ix[k] === undefined ? "" : (r[ix[k]] || "").trim());
+    const date = g("дата");
+    return { i, date, precise: /^\d{4}-\d{2}/.test(date) ? 1 : 0, cat: g("категория"), type: g("тип"), what: g("что сделано или куплено"),
+             sum: parseFloat(g("сумма").replace(",", ".").replace(/\s/g, "")) || 0, cur: g("валюта"), note: g("комментарий") };
   });
-  const st = document.getElementById("stats");
-  const totals = Object.entries(tot);
-  st.innerHTML = (totals.length ? totals.map(([c, s]) => `<div class="stat"><div class="v">${fmt(s)} ${c === "—" ? "" : c}</div><div class="l">потрачено всего</div></div>`).join("")
-                   : `<div class="stat"><div class="v">0</div><div class="l">потрачено всего — пока ничего не записано</div></div>`)
-               + `<div class="stat"><div class="v">${rows.length}</div><div class="l">записей в журнале</div></div>`;
-} catch (e) { document.getElementById("stats").innerHTML = `<span class="err">Журнал не загрузился: ${e.message}</span>`; }
+  currency = (entries.find(e => e.cur) || {}).cur || "";
+  const total = entries.reduce((s, e) => s + e.sum, 0);
+  const work = entries.filter(e => e.type === "работа").reduce((s, e) => s + e.sum, 0);
+  const parts = entries.filter(e => e.type === "запчасти").reduce((s, e) => s + e.sum, 0);
+  $("#total").innerHTML = `<div class="l">Потрачено всего</div><div class="v">${money(total)} ${esc(currency)}</div>
+    <div class="split"><i style="width:${total ? 100 * work / total : 0}%;background:var(--accent)"></i><i style="width:${total ? 100 * parts / total : 0}%;background:#5b8def"></i></div>
+    <div class="legend"><span><span class="dot" style="background:var(--accent)"></span>Работы <b>${money(work)}</b></span><span><span class="dot" style="background:#5b8def"></span>Запчасти <b>${money(parts)}</b></span><span>Записей: <b>${entries.length}</b></span></div>`;
+  const byCat = {};
+  entries.forEach(e => { if (e.sum) byCat[e.cat] = (byCat[e.cat] || 0) + e.sum; });
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]); const max = cats.length ? cats[0][1] : 1;
+  $("#cats").innerHTML = cats.map(([c, s]) => `<button class="cat" data-cat="${esc(c)}"><span class="n">${esc(c[0].toUpperCase() + c.slice(1))}</span><span class="s">${money(s)}</span><span class="b"><i style="width:${100 * s / max}%"></i></span></button>`).join("");
+  document.querySelectorAll(".cat").forEach(b => b.onclick = () => setFilter(b.dataset.cat));
+  renderLog();
+} catch (e) { $("#total").innerHTML = `<span class="err">Журнал не загрузился: ${esc(e.message)}</span>`; }
+
+/* ---- подсветка текущего раздела ---- */
+const links = [...document.querySelectorAll("nav.tabs a")];
+const io = new IntersectionObserver((es) => {
+  es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id)); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
 </script>
 </body>
 </html>
